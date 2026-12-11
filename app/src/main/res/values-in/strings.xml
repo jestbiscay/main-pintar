@@ -1,0 +1,202 @@
+<resources>
+    <string name="app_name">MainPintar</string>
+    <string name="app_slogan">Kerja Tuntas, Main Puas.</string>
+
+    <!-- Auth -->
+    <string name="welcome_title">Selamat Datang di Earned</string>
+    <string name="welcome_subtitle">Waktu layar yang mengajarkan tanggung jawab</string>
+    <string name="sign_in_email">Masuk dengan Email</string>
+    <string name="sign_in_google">Masuk dengan Google</string>
+    <string name="continue_as_guest">Lanjutkan sebagai Tamu</string>
+    <string name="are_you_parent_or_child">Apakah Anda orang tua atau anak?</string>
+    <string name="setup_as_parent">Siapkan sebagai Orang Tua</string>
+    <string name="setup_as_child">Siapkan sebagai Anak</string>
+    <string name="setup_family_tablet">Siapkan Tablet Keluarga</string>
+
+    <!-- Parent Dashboard -->
+    <string name="parent_dashboard_title">Dasbor Orang Tua</string>
+    <string name="add_child">Tambah Anak</string>
+    <string name="manage_rules">Kelola Aturan</string>
+    <string name="view_reports">Lihat Laporan</string>
+    <string name="shop_vouchers">Toko &amp; Voucher</string>
+    <string name="settings">Pengaturan</string>
+    <string name="sign_out">Keluar</string>
+
+    <!-- Child Dashboard -->
+    <string name="child_dashboard_title">Dasbor Saya</string>
+    <string name="screen_time_tokens">Token Waktu Layar</string>
+    <string name="reward_tokens">Token Hadiah</string>
+    <string name="earning_apps">Aplikasi Penghasil</string>
+    <string name="spending_apps">Aplikasi Pengeluaran</string>
+    <string name="go_to_shop">Ke Toko</string>
+    <string name="my_goals">Target Saya</string>
+    <string name="my_milestones">Prestasi Saya</string>
+
+    <!-- Rules -->
+    <string name="rules_title">Aturan Aplikasi</string>
+    <string name="add_rule">Tambah Aturan</string>
+    <string name="app_name">Nama Aplikasi</string>
+    <string name="package_name">Nama Paket</string>
+    <string name="category">Kategori</string>
+    <string name="rule_type">Jenis Aturan</string>
+    <string name="tokens_per_minute">Token per Menit</string>
+    <string name="daily_cap">Batas Harian (token)</string>
+    <string name="diminishing_returns">Penurunan Rate Setelah (menit)</string>
+    <string name="reduced_rate">Pengali Rate Tereduksi</string>
+    <string name="blocked">Diblokir</string>
+    <string name="earning">Penghasil</string>
+    <string name="spending">Pengeluaran</string>
+    <string name="free">Bebas</string>
+    <string name="essential">Esensial</string>
+    <string name="education">Pendidikan</string>
+    <string name="games">Game</string>
+    <string name="productivity">Produktivitas</string>
+    <string name="reading">Membaca</string>
+    <string name="social">Sosial</string>
+    <string name="video">Video</string>
+    <string name="other">Lainnya</string>
+
+    <!-- Keyword Blocks -->
+    <string name="keyword_blocks_title">Daftar Kata Terlarang</string>
+    <string name="add_keyword_block">Tambah Kata</string>
+    <string name="keyword">Kata Kunci</string>
+    <string name="block_action">Aksi</string>
+    <string name="lock_duration">Durasi Kunci (menit)</string>
+    <string name="case_sensitive">Sensitif Huruf Besar/Kecil</string>
+    <string name="regex_mode">Mode Regex</string>
+    <string name="action_block_app">Blokir Aplikasi Saat Ini</string>
+    <string name="action_lock_screen">Kunci Layar</string>
+    <string name="action_show_warning">Tampilkan Peringatan</string>
+    <string name="keyword_blocked_warning">Kata terlarang terdeteksi: %1$s</string>
+    <string name="screen_locked_keyword">Layar terkunci karena kata terlarang. Coba lagi dalam %1$d menit.</string>
+    <string name="app_blocked_keyword">Aplikasi diblokir karena kata terlarang: %1$s</string>
+
+    <!-- Child Mode (Pinjam Perangkat) -->
+    <string name="child_mode_title">Mode Anak</string>
+    <string name="borrow_device">Pinjam Perangkat ke Anak</string>
+    <string name="start_child_mode">Mulai Mode Anak</string>
+    <string name="end_child_mode">Akhiri Mode Anak</string>
+    <string name="child_mode_active">Mode Anak Aktif</string>
+    <string name="time_remaining">Waktu Tersisa</string>
+    <string name="duration_minutes">Durasi (menit)</string>
+    <string name="select_child">Pilih Anak</string>
+    <string name="allowed_apps">Aplikasi Diizinkan</string>
+    <string name="blocked_apps">Aplikasi Diblokir</string>
+    <string name="token_budget">Anggaran Token</string>
+    <string name="require_pin_to_exit">Butuh PIN untuk Keluar</string>
+    <string name="set_exit_pin">Atur PIN Keluar</string>
+    <string name="child_mode_ended">Mode Anak Berakhir</string>
+    <string name="child_mode_expired">Waktu habis! Mode Anak telah berakhir.</string>
+    <string name="enter_exit_pin">Masukkan PIN untuk keluar dari Mode Anak</string>
+    <string name="wrong_exit_pin">PIN salah</string>
+    <string name="child_mode_not_active">Mode Anak tidak aktif</string>
+    <string name="already_in_child_mode">Sedang dalam Mode Anak untuk %1$s</string>
+    <string name="tokens_used">Token Terpakai: %1$d / %2$d</string>
+    <string name="token_budget_exceeded">Anggaran token habis. Mode Anak berakhir.</string>
+    <string name="session_history">Riwayat Sesi</string>
+    <string name="no_sessions_yet">Belum ada sesi Mode Anak</string>
+
+    <!-- QR Code Pairing -->
+    <string name="pairing_title">Tambah Perangkat Anak</string>
+    <string name="pairing_subtitle">Scan kode QR di perangkat anak</string>
+    <string name="generate_qr">Buat Kode QR</string>
+    <string name="scan_qr">Scan Kode QR</string>
+    <string name="pairing_code">Kode Pairing</string>
+    <string name="qr_code_generated">Kode QR Dibuat</string>
+    <string name="qr_code_expires">Berakhir dalam %1$d menit</string>
+    <string name="waiting_for_scan">Menunggu scan…</string>
+    <string name="qr_scanned">Kode QR Terscan!</string>
+    <string name="pairing_completed">Perangkat berhasil dipasangkan</string>
+    <string name="pairing_failed">Pairing gagal: %1$s</string>
+    <string name="pairing_expired">Kode pairing kedaluwarsa</string>
+    <string name="pairing_cancelled">Pairing dibatalkan</string>
+    <string name="child_device_name">Nama Perangkat Anak</string>
+    <string name="enter_child_name">Masukkan nama anak</string>
+    <string name="device_paired">%1$s sudah dipasangkan</string>
+    <string name="no_paired_devices">Belum ada perangkat dipasangkan</string>
+    <string name="paired_devices">Perangkat Terpasang</string>
+    <string name="remove_device">Hapus Perangkat</string>
+    <string name="confirm_remove_device">Hapus %1$s? Perangkat akan dilepas.</string>
+
+    <!-- Shop -->
+    <string name="shop_title">Toko Token</string>
+    <string name="rewards">Hadiah</string>
+    <string name="gift_cards">Kartu Hadiah</string>
+    <string name="top_up">Isi Ulang Token</string>
+    <string name="voucher_face_value">Nilai Voucher</string>
+    <string name="service_fee">Biaya Layanan</string>
+    <string name="total_charge">Total Biaya</string>
+    <string name="approve_request">Setujui Permintaan</string>
+    <string name="decline_request">Tolak Permintaan</string>
+    <string name="request_approved">Permintaan Disetujui</string>
+    <string name="request_declined">Permintaan Ditolak</string>
+
+    <!-- Milestones -->
+    <string name="milestones_title">Prestasi</string>
+    <string name="create_milestone">Buat Prestasi</string>
+    <string name="milestone_type">Jenis</string>
+    <string name="target_app">Aplikasi Target</string>
+    <string name="target_value">Nilai Target</string>
+    <string name="bonus_tokens">Token Bonus</string>
+    <string name="unit_minutes">Menit</string>
+    <string name="unit_tokens">Token</string>
+    <string name="unit_days">Hari</string>
+    <string name="app_time">Waktu Aplikasi</string>
+    <string name="earn">Penghasilan</string>
+    <string name="streak">Rangkaian</string>
+
+    <!-- Health -->
+    <string name="health_earning">Penghasilan Kesehatan</string>
+    <string name="enable_health_earning">Aktifkan Penghasilan Kesehatan</string>
+    <string name="steps_per_token">Langkah per Token</string>
+    <string name="max_health_tokens_per_day">Maks Token Kesehatan/Hari</string>
+    <string name="active_minutes_per_token">Menit Aktif per Token</string>
+    <string name="connect_health_connect">Hubungkan Health Connect</string>
+
+    <!-- Shared Tablet -->
+    <string name="shared_tablet_title">Tablet Bersama</string>
+    <string name="pick_child">Pilih siapa yang pakai tablet</string>
+    <string name="enter_pin">Masukkan PIN 4 digit Anda</string>
+    <string name="set_pin">Atur PIN</string>
+    <string name="biometric_login">Gunakan Biometrik</string>
+    <string name="switch_child">Ganti Anak</string>
+    <string name="sign_out_tablet">Keluar dari Tablet</string>
+
+    <!-- Notifications -->
+    <string name="balance_alert">Peringatan Saldo</string>
+    <string name="low_balance">%1$s kehabisan token!</string>
+    <string name="zero_balance">%1$s sudah kehabisan token.</string>
+    <string name="reward_request">%1$s meminta hadiah</string>
+    <string name="voucher_ready">Voucher Anda siap!</string>
+    <string name="protection_alert">Peringatan Proteksi</string>
+    <string name="protection_off">Proteksi mati: %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="account">Akun</string>
+    <string name="notifications">Notifikasi</string>
+    <string name="privacy">Privasi</string>
+    <string name="delete_account">Hapus Akun</string>
+    <string name="delete_account_warning">Ini menghapus akun dan semua data secara permanen. Ketik DELETE untuk konfirmasi.</string>
+    <string name="subscription">Langganan</string>
+    <string name="earned_plus">Earned Plus</string>
+    <string name="manage_subscription">Kelola di Play Store</string>
+
+    <!-- Errors -->
+    <string name="error_generic">Terjadi kesalahan</string>
+    <string name="error_network">Kesalahan jaringan. Coba lagi.</string>
+    <string name="error_permission">Izin ditolak</string>
+    <string name="error_not_synced">Data belum tersinkron. Tarik untuk refresh.</string>
+
+    <!-- Common -->
+    <string name="save">Simpan</string>
+    <string name="cancel">Batal</string>
+    <string name="delete">Hapus</string>
+    <string name="edit">Edit</string>
+    <string name="confirm">Konfirmasi</string>
+    <string name="back">Kembali</string>
+    <string name="next">Selanjutnya</string>
+    <string name="done">Selesai</string>
+    <string name="loading">Memuat…</string>
+    <string name="no_data">Tidak ada data</string>
+</resources>

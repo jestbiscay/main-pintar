@@ -1,0 +1,139 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- helpers ----------
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function uid() {
+      return request.auth.uid;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(uid())).data;
+    }
+
+    function isParent() {
+      return isSignedIn() && userDoc().role == 'PARENT';
+    }
+
+    function isChild() {
+      return isSignedIn() && userDoc().role == 'CHILD';
+    }
+
+    function familyId() {
+      return userDoc().familyId;
+    }
+
+    function isFamilyParent(fid) {
+      return isSignedIn()
+        && userDoc().familyId == fid
+        && userDoc().role == 'PARENT';
+    }
+
+    function isFamilyMember(fid) {
+      return isSignedIn() && userDoc().familyId == fid;
+    }
+
+    function isOwnerOfChild(childId) {
+      return isSignedIn()
+        && get(/databases/$(database)/documents/children/$(childId)).data.familyId == userDoc().familyId;
+    }
+
+    // ---------- users ----------
+    match /users/{userId} {
+      allow read: if isSignedIn() && (uid() == userId || isParent());
+      allow create: if isSignedIn() && uid() == userId
+        && request.resource.data.role in ['PARENT', 'CHILD'];
+      allow update: if isSignedIn() && uid() == userId
+        && !request.resource.data.diff(resource.data).affectedKeys()
+             .hasAny(['role', 'familyId']);   // role/family immutable by client
+      allow delete: if false; // deletion only via callable
+    }
+
+    // ---------- families ----------
+    match /families/{familyId} {
+      allow read: if isFamilyMember(familyId);
+      allow create: if isParent() && request.resource.data.ownerUid == uid();
+      allow update: if isFamilyParent(familyId)
+        && !request.resource.data.diff(resource.data).affectedKeys()
+             .hasAny(['ownerUid', 'seatLimit', 'seatsUsed', 'subscriptionTier']);
+      allow delete: if false;
+
+      match /children/{childId} {
+        allow read: if isFamilyMember(familyId);
+        allow write: if isFamilyParent(familyId);
+      }
+
+      match /devices/{deviceId} {
+        allow read: if isFamilyMember(familyId);
+        allow write: if isFamilyParent(familyId);
+      }
+
+      match /wallets/{childId} {
+        allow read: if isFamilyMember(familyId);
+        allow write: if false; // server-only
+      }
+
+      match /ledger/{entryId} {
+        allow read: if isFamilyMember(familyId);
+        allow write: if false; // server-only
+      }
+
+      match /rules/{ruleId} {
+        allow read: if isFamilyMember(familyId);
+        allow write: if isFamilyParent(familyId);
+      }
+
+      match /installed_apps/{appId} {
+        allow read: if isFamilyMember(familyId);
+        allow write: if isFamilyMember(familyId);
+      }
+
+      match /milestones/{milestoneId} {
+        allow read: if isFamilyMember(familyId);
+        allow write: if isFamilyParent(familyId);
+      }
+
+      match /milestone_progress/{progressId} {
+        allow read: if isFamilyMember(familyId);
+        allow write: if false; // server-only
+      }
+
+      match /goals/{goalId} {
+        allow read: if isFamilyMember(familyId);
+        allow create, update: if isFamilyMember(familyId);
+        allow delete: if isFamilyParent(familyId);
+      }
+
+      match /gift_cards/{purchaseId} {
+        allow read: if isFamilyMember(familyId);
+        allow write: if false; // server-only
+      }
+
+      match /invites/{inviteId} {
+        allow read: if isFamilyParent(familyId);
+        allow write: if isFamilyParent(familyId);
+      }
+
+      match /device_integrity/{deviceId} {
+        allow read: if isFamilyMember(familyId);
+        allow write: if isFamilyMember(familyId);
+      }
+    }
+
+    // ---------- invites (public lookup by code) ----------
+    match /invite_codes/{code} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    // ---------- default deny ----------
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

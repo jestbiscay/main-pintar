@@ -1,0 +1,45 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+local.properties
+
+# Android / IDE
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+captures/
+.externalNativeBuild/
+.cxx/
+.idea/
+*.iml
+*.hprof
+
+# Kotlin
+.kotlin/
+
+# Node / Firebase Functions
+node_modules/
+backend/functions/lib/
+*.log
+npm-debug.log*
+
+# Firebase
+.firebase/
+firebase-debug.log
+*-debug.log
+serviceAccountKey.json
+google-services.json
+
+# Keystore / secrets
+*.jks
+*.keystore
+keystore.properties
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db
